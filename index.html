@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torque &amp; Tech — By Vijay Dangwal</title>
+<meta name="description" content="Torque & Tech by Vijay Dangwal: a journal documenting technological developments in the auto industry — diagnostics, emissions, electrification, autonomy and software-defined vehicles.">
+<link rel="canonical" href="https://vjdang.github.io/Torque-Tech/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Torque &amp; Tech">
+<meta property="og:title" content="Torque &amp; Tech — By Vijay Dangwal">
+<meta property="og:description" content="A journal documenting technological developments in the auto industry — diagnostics, emissions, electrification, autonomy and software-defined vehicles.">
+<meta property="og:url" content="https://vjdang.github.io/Torque-Tech/">
+<meta property="og:image" content="https://vjdang.github.io/Torque-Tech/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Torque &amp; Tech — By Vijay Dangwal">
+<meta name="twitter:description" content="Diagnostics, emissions, electrification, autonomy — auto tech developments, documented as they happen.">
+<meta name="twitter:image" content="https://vjdang.github.io/Torque-Tech/og-image.svg">
+<style>
+:root{--ink:#17202a;--muted:#5b6b7a;--accent:#b3541e;--bg:#fbfaf7;--card:#fff;--line:#e5ded2}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.65}
+header{border-bottom:3px double var(--ink);text-align:center;padding:2.2rem 1rem 1.2rem}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:0;letter-spacing:.02em}h1 a{color:inherit;text-decoration:none}
+.byline{font-family:Helvetica,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+.tagline{font-style:italic;color:var(--muted);max-width:42rem;margin:.6rem auto 0}
+nav{font-family:Helvetica,Arial,sans-serif;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;padding:.8rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button,nav a{font:inherit;font-size:.9rem;background:none;border:0;cursor:pointer;color:var(--ink);text-decoration:none;padding:.25rem .5rem}
+nav button.active{color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent)}
+main{max-width:62rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.controls{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.controls input,.controls select{font-family:Helvetica,Arial,sans-serif;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.4rem;background:#fff;font-size:.95rem}
+.controls input{flex:1;min-width:12rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:1.25rem;line-height:1.3;margin:.35rem 0}
+.kicker{font-family:Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.meta{font-family:Helvetica,Arial,sans-serif;font-size:.82rem;color:var(--muted)}
+.tags span{display:inline-block;font-family:Helvetica,Arial,sans-serif;font-size:.72rem;border:1px solid var(--line);border-radius:1rem;padding:.05rem .5rem;margin:.15rem .15rem 0 0;color:var(--muted)}
+article.post{max-width:44rem;margin:0 auto}article.post h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;margin:.4rem 0}
+article.post p{font-size:1.08rem}.sources{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;font-size:.92rem}
+.back{font-family:Helvetica,Arial,sans-serif;background:none;border:0;color:var(--accent);cursor:pointer;font-size:.95rem;padding:0}
+.timeline h3{border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.timeline li{margin:.45rem 0}.timeline a{color:var(--ink)}
+footer{border-top:3px double var(--ink);text-align:center;padding:1.6rem 1rem;color:var(--muted);font-size:.9rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="byline">An auto-industry technology journal</div>
+  <h1><a href="#" onclick="showHome(event)">Torque &amp; Tech</a></h1>
+  <div class="byline">By Vijay Dangwal</div>
+  <p class="tagline">Documenting the latest technological developments in the auto industry — diagnostics, emissions, electrification, autonomy and the software-defined vehicle — from an engineer's seat.</p>
+</header>
+<nav id="nav"></nav>
+<main>
+  <section id="home">
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search articles, tags, topics…" aria-label="Search articles">
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p id="empty" class="hidden">No articles match. Try another search.</p>
+  </section>
+  <section id="post" class="hidden"></section>
+  <section id="timeline" class="hidden timeline"></section>
+  <section id="about" class="hidden">
+    <article class="post">
+      <div class="kicker">About</div>
+      <h2>Vijay Dangwal</h2>
+      <p>Vijay Dangwal is a Lead Engineer working on fuel injection systems, on-board diagnostics (OBD) and controls for heavy-duty powertrains, based in metro Detroit, Michigan. His work sits where mechanical engineering, emissions regulation and software meet: diagnostic algorithms, validation, and the data that tells us whether a vehicle is healthy.</p>
+      <p><strong>Torque &amp; Tech</strong> is his running record of technological developments in the auto industry — what changed, why it matters, and what it means for the engineers, fleets and drivers who live with the consequences. Expect close reading of regulation, honest notes on diagnostics and AI, and a bias toward uptime: technology only counts if the vehicle stays on the road.</p>
+      <p>Views expressed here are Vijay's own and do not represent his employer. No employer-confidential information is published on this site; articles are built from public sources, cited in each post.</p>
+      <p>Find him on <a href="https://www.linkedin.com/in/vijaydangwal">LinkedIn</a> and <a href="https://github.com/VjDang">GitHub</a>.</p>
+    </article>
+  </section>
+</main>
+<footer>
+  <strong>Torque &amp; Tech</strong> · By Vijay Dangwal<br>
+  Views are the author's own. Built from public sources, cited per article.
+</footer>
+<script>
+const POSTS=[
+{slug:"epa-2027-nox",title:"EPA 2027: The 35 mg NOx Limit Holds — and the Compliance Math Changes",category:"Emissions & Regulation",date:"2026-12-28",tags:["EPA 2027","NOx","heavy-duty","aftertreatment","OBD"],excerpt:"The final heavy-duty rule keeps the 35 mg/hp-hr NOx limit while reshaping warranty, DEF derates and penalties. What engineers should actually take from it.",body:[
+"The headline number survived: the EPA's final heavy-duty rule keeps the 2027 NOx limit at 35 mg/hp-hr, down from 200 mg/hp-hr — an 82.5% cut that the industry has been engineering toward for years. Around that fixed point, however, several obligations moved: warranty requirements returned toward 5 years / 100,000 miles, DEF-related derates end for new trucks in favor of warnings, useful-life extension is delayed to model year 2031, and nonconformance penalties give manufacturers a priced alternative to full compliance at launch.",
+"That combination matters more than any single provision. A penalty option converts a binary engineering deadline into an economic decision, fleet by fleet and engine family by engine family. Reports in December 2026 indicated some manufacturers planned to pay penalties on certain products while others moved compliant engines into production in January — two rational answers to the same rule, driven by where each product sits in its development cycle.",
+"For diagnostics engineers, the quieter change is the derate policy. Inducement strategy — how a truck warns, limits and eventually restricts operation when emissions controls are neglected or failing — has always been a negotiation between air quality and uptime. Replacing hard derates with warnings shifts responsibility toward detection quality: if the vehicle will not force the issue, the fault detection, the driver messaging and the service response have to carry more weight. OBD thresholds, monitor robustness and false-positive rates become fleet-economics variables, not just certification checkboxes.",
+"The practical reading: the 35 mg limit is real, the timeline is negotiable at a price, and the value of good diagnostics just went up. Fleets buying 2027 equipment should ask not only 'is it compliant?' but 'what does it do when something drifts — and how fast will we know?'"],
+sources:[["U.S. EPA — heavy-duty engine and vehicle standards","https://www.epa.gov/regulations-emissions-vehicles-and-engines"],["TruckingInfo — industry coverage of the final rule","https://www.truckinginfo.com"]]},
+{slug:"class-8-orders-uptime",title:"58,972 Class 8 Orders: Fleets Are Buying Uptime, Not Just Trucks",category:"Industry & Fleets",date:"2026-12-29",tags:["Class 8","fleet","uptime","diagnostics","serviceability"],excerpt:"November's record Class 8 net orders say as much about replacement economics and reliability as about freight demand.",body:[
+"ACT Research reported 58,972 North American Class 8 net orders in November 2026 — an all-time monthly high in its data — with FTR pointing to clearer visibility into second-quarter 2027 production. A number like that invites a simple story about booming freight. The more useful story is about fleet arithmetic.",
+"Fleets replace trucks when the cost of keeping the old one — maintenance, downtime, driver dissatisfaction, fuel and emissions-system repairs — crosses the cost of the new one. Order surges ahead of a regulation change add a second motive: buy known technology before the 2027 emissions step, or commit early to the new platform and its warranty terms. Either way, the decision is made in a spreadsheet where uptime is a line item.",
+"That is why diagnostics, aftertreatment robustness and serviceability have become selling points rather than engineering footnotes. A fault code that isolates a failing component in one shop visit is worth money; a vague code that triggers parts-swapping is a cost center with a dashboard light. As trucks accumulate sensors and software, the competitive gap increasingly sits in how quickly a vehicle can explain itself.",
+"Watch the mix, not just the total: which fleets are pre-buying, which are committing to 2027 product, and what warranty and service terms they extract. That will tell us how the industry really prices reliability."],
+sources:[["TruckingInfo — Truck Orders Surge as Fleets Replace Equipment","https://www.truckinginfo.com/news/truck-orders-surge-as-fleets-replace-equipment"],["ACT Research","https://www.actresearch.net"]]},
+{slug:"ai-diagnostics-beyond-fault-code",title:"AI Diagnostics: Beyond the Fault Code",category:"Diagnostics & AI",date:"2026-12-29",tags:["AI","diagnostics","fault codes","predictive maintenance","LLM"],excerpt:"The fault code was built for a warning lamp. AI assistants, fleet data and virtual fault induction are rebuilding diagnostics around the repair decision.",body:[
+"On-board diagnostics grew up around a simple contract: detect a malfunction, light a lamp, store a code. That contract served emissions compliance well. It serves a modern service bay poorly. A technician facing a code still has to answer the expensive questions — which component, is it the sensor or the system, will it recur, and what is the cheapest repair that actually fixes the truck?",
+"Three threads are converging on that gap. First, fleet-scale data analytics: warranty and telematics data reveal which fault combinations precede repeat repairs, turning individual codes into patterns with known outcomes. Second, AI assistants that translate codes, freeze-frame data and service history into a guided diagnostic path — the direction now being productized by truck and technology companies alike. Third, model-based and virtual fault induction: learning how a system responds to faults so new platforms can predict diagnostic behavior before every fault is physically induced on a bench.",
+"None of this removes the hard core of the discipline. A model that cannot respect detection thresholds, false-positive budgets and the physics of the system will generate confident, expensive nonsense. The engineers who win here will be the ones who treat AI as an amplifier for sound diagnostic strategy — monitors, rationality checks, margin analysis — rather than a replacement for it.",
+"The fault code is not going away. It is becoming the first sentence of a much better explanation."],
+sources:[["SAE International — diagnostics and prognostics","https://www.sae.org"],["CARB — on-board diagnostics program","https://ww2.arb.ca.gov/our-work/programs/on-board-diagnostics-obd"]]},
+{slug:"software-defined-vehicle",title:"The Software-Defined Vehicle Meets the Heavy-Duty World",category:"Software & Electronics",date:"2026-12-29",tags:["SDV","OTA","E/E architecture","cybersecurity"],excerpt:"Central compute, zonal architectures and over-the-air updates are arriving in trucks — with uptime and safety cases passenger cars never had to make.",body:[
+"Passenger-car makers spent a decade moving from dozens of distributed controllers toward central compute, zonal electrical architectures and over-the-air updates. Heavy-duty vehicles are now on the same path, but the constraints differ: a truck is a revenue asset with a 15-year life, multiple owners, body builders, trailers and uptime guarantees. Software-defined, in this world, has to mean serviceable and safe for a decade and a half.",
+"The enabling pieces are familiar — high-performance central controllers, Ethernet backbones, virtualized functions, fleet-wide OTA campaigns — but the engineering questions are truck-shaped. How do you validate an update across engine, transmission, braking and aftertreatment interactions? How do diagnostics stay coherent when functions move between controllers? How does a second owner, or an independent shop, understand a vehicle whose behavior changed last Tuesday?",
+"Done well, the payoff is large: calibration and diagnostic improvements deployed without a shop visit, features enabled over the vehicle life, and fleet data closing the loop back into engineering. Done poorly, it is a recall with a download progress bar.",
+"The winners will treat software release engineering — versioning, rollback, validation, cybersecurity — with the same seriousness the industry already applies to emissions certification. In heavy-duty, software quality is uptime."],
+sources:[["SAE International — vehicle electronics and software","https://www.sae.org"],["NHTSA — vehicle cybersecurity","https://www.nhtsa.gov/equipment/vehicle-cybersecurity"]]},
+{slug:"solid-state-batteries",title:"Solid-State Batteries: Separating the Timeline from the Hype",category:"Electrification",date:"2026-12-29",tags:["batteries","solid-state","EV","charging"],excerpt:"Solid-state cells promise range, safety and charging gains. The honest questions are manufacturing yield, cost and cycle life at automotive scale.",body:[
+"Every few months a solid-state battery announcement resets expectations for electric vehicles: higher energy density, faster charging, better safety without a flammable liquid electrolyte. The physics is genuinely attractive. The engineering record is a reminder that automotive batteries are won in factories, not press releases.",
+"The barriers are concrete. Solid electrolytes must maintain intimate contact with electrodes through thousands of charge cycles and real-world temperature swings. Manufacturing must deposit thin, defect-free layers at automotive volumes and yields. Cost must fall toward incumbent lithium-ion, which keeps improving while solid-state scales. Pilot lines and sample cells — the current state of most programs — answer none of those questions definitively.",
+"For heavy-duty applications the bar is higher still: pack cost per kilowatt-hour, durability over a million-mile life, fast-charge tolerance and serviceability dominate. Solid-state may first matter where its safety and density command a premium, then migrate as manufacturing matures.",
+"Read announcements for three numbers: cycle life at automotive-relevant conditions, demonstrated manufacturing yield, and cost trajectory. Everything else is a timeline looking for evidence."],
+sources:[["IEA — Global EV Outlook and battery analysis","https://www.iea.org/energy-system/electric-vehicles"],["U.S. DOE — Vehicle Technologies Office","https://www.energy.gov/eere/vehicles/vehicle-technologies-office"]]},
+{slug:"autonomous-trucking",title:"Autonomous Trucking's Real Test Is the Safety Case",category:"Autonomy",date:"2026-12-29",tags:["autonomous trucking","safety case","validation","hub-to-hub"],excerpt:"Hub-to-hub autonomy keeps advancing. The decisive work is validation: proving, with evidence, that the system is safe enough to scale.",body:[
+"Autonomous trucking has settled into its most credible shape: hub-to-hub highway operation between transfer points, with human drivers handling first and last miles. The operational logic is strong — structured highway driving, professional fleet customers, and a driver-shortage problem that does not solve itself.",
+"The bottleneck is no longer whether a truck can drive itself down an interstate. It is whether the developer can prove, to regulators, insurers, fleets and the public, that it does so safely enough, across the full range of conditions it will meet. That proof — the safety case — is an engineering discipline of its own: hazard analysis, scenario coverage, simulation credibility, on-road evidence, and honest treatment of edge cases from construction zones to sensor degradation.",
+"This is where autonomy borrows from the older disciplines of vehicle validation and functional safety. Requirements traceability, fault detection and fallback behavior matter as much as perception models. A system that detects its own degradation and executes a minimal-risk maneuver predictably is worth more than a slightly smarter planner with opaque failure modes.",
+"Expect progress to be measured less in demonstration miles and more in published safety frameworks, driverless permits and commercial lanes. The technology story is becoming an evidence story."],
+sources:[["NHTSA — automated vehicles","https://www.nhtsa.gov/technology-innovation/automated-vehicles-safety"],["SAE International — automated driving standards","https://www.sae.org/standards/content/j3016_202104/"]]},
+{slug:"diesel-efficiency-endgame",title:"Diesel's Efficiency Endgame: Squeezing the Last Percent",category:"Powertrain",date:"2026-12-29",tags:["diesel","efficiency","fuel injection","waste heat recovery"],excerpt:"With electrification advancing, diesel development is about compounding small gains — injection, air handling, friction and thermal management — under tightening NOx limits.",body:[
+"Reports of diesel's death keep colliding with freight reality: long-haul trucking still runs overwhelmingly on diesel, and will for years. The development task has changed, though. With NOx limits tightening toward 35 mg/hp-hr and CO2 standards pressing from the other side, efficiency work is now a game of compounding small, verified gains.",
+"The levers are familiar to powertrain engineers. Fuel injection precision — pressure, rate shaping, multiple injections — shapes combustion, emissions and noise simultaneously. Air handling and turbocharging efficiency decide how much work the engine spends breathing. Friction reduction, thermal management and waste-heat recovery each contribute fractions of a percent that, across a fleet burning millions of gallons, are worth real money.",
+"The constraint that makes it interesting is the trade-off surface: measures that cut CO2 can raise NOx, and aftertreatment that cleans NOx consumes energy and urea. System optimization — engine, aftertreatment, controls and diagnostics designed together — is where the remaining gains live. A calibration is only as good as the diagnostics that keep it honest in the field, at 500,000 miles, with aged sensors and real fuel.",
+"Diesel's endgame will not be a single breakthrough. It will be a thousand correct decisions, validated. That is still engineering worth doing well."],
+sources:[["U.S. DOE — SuperTruck and heavy-duty efficiency programs","https://www.energy.gov/eere/vehicles/supertruck"],["EPA — greenhouse gas standards for heavy-duty vehicles","https://www.epa.gov/regulations-emissions-vehicles-and-engines"]]}
+];
+const $=id=>document.getElementById(id);
+const cats=[...new Set(POSTS.map(p=>p.category))];
+function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}
+function buildNav(){
+  const items=[['','Latest'],...cats.map(c=>[c,c]),['__timeline','Timeline'],['__about','About']];
+  $('nav').innerHTML=items.map(([v,l])=>`<button data-v="${v}" onclick="navTo('${v.replace(/'/g,"\\'")}')">${l}</button>`).join('');
+  $('category').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${c}</option>`).join('');
+}
+function show(id){['home','post','timeline','about'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+function showHome(e){if(e)e.preventDefault();$('category').value='';$('search').value='';render();show('home');markNav('')}
+function markNav(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v))}
+function navTo(v){
+  if(v==='__timeline'){renderTimeline();show('timeline')}
+  else if(v==='__about'){show('about')}
+  else{$('category').value=v;render();show('home')}
+  markNav(v);
+}
+function render(){
+  const q=$('search').value.toLowerCase(),c=$('category').value;
+  const list=POSTS.filter(p=>(!c||p.category===c)&&(!q||(p.title+p.excerpt+p.category+p.tags.join(' ')).toLowerCase().includes(q)));
+  $('grid').innerHTML=list.map(p=>`<div class="card" onclick="openPost('${p.slug}')">
+    <div class="kicker">${p.category}</div><h2>${p.title}</h2>
+    <div class="meta">${fmt(p.date)} · Vijay Dangwal</div><p>${p.excerpt}</p>
+    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+  $('empty').classList.toggle('hidden',list.length>0);
+}
+function openPost(slug){
+  const p=POSTS.find(x=>x.slug===slug);if(!p)return;
+  $('post').innerHTML=`<article class="post"><button class="back" onclick="showHome()">← All articles</button>
+    <div class="kicker" style="margin-top:1rem">${p.category}</div><h2>${p.title}</h2>
+    <div class="meta">${fmt(p.date)} · By Vijay Dangwal</div>
+    ${p.body.map(par=>`<p>${par}</p>`).join('')}
+    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="sources"><strong>Sources</strong><ul>${p.sources.map(s=>`<li><a href="${s[1]}" rel="noopener">${s[0]}</a></li>`).join('')}</ul>
+    <p class="meta">Views are the author's own and do not represent his employer.</p></div></article>`;
+  show('post');location.hash=slug;
+}
+function renderTimeline(){
+  const byMonth={};
+  POSTS.forEach(p=>{const k=fmt(p.date).replace(/\d+,/,'');(byMonth[k]=byMonth[k]||[]).push(p)});
+  $('timeline').innerHTML='<h2>Timeline</h2><p class="meta">The running record, month by month.</p>'+
+    Object.entries(byMonth).map(([m,ps])=>`<h3>${m}</h3><ul>${ps.map(p=>`<li><span class="meta">${fmt(p.date)}</span> — <a href="#" onclick="openPost('${p.slug}');return false">${p.title}</a> <span class="meta">(${p.category})</span></li>`).join('')}</ul>`).join('');
+}
+$('search').addEventListener('input',render);
+$('category').addEventListener('change',render);
+buildNav();render();markNav('');
+if(location.hash){const s=location.hash.slice(1);if(POSTS.some(p=>p.slug===s))openPost(s)}
+</script>
+</body>
+</html>
